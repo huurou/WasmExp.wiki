@@ -1,14 +1,16 @@
 ## バイト Byte
 
-0x00-0xFF
+byte
 
 ## 整数 Integer
 
-uN sN iN それぞれ型作る？
+c#の型と対応させる
 
 ## 浮動小数点 FloatingPoint
 
 IEEE754に準拠
+
+float, double
 
 ## ベクトル Vector
 
