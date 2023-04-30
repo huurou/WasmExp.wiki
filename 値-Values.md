@@ -6,7 +6,7 @@ byte
 
 c#の型と対応させる
 
-## 浮動小数点 FloatingPoint
+## 浮動小数点 Floating Point
 
 IEEE754に準拠
 
