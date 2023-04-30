@@ -1,6 +1,6 @@
 # 型 Types
 
-## 数値型 NumberType
+## 数値型 Number Type
 
 i32, i64, f32 ,f64
 
@@ -8,11 +8,11 @@ i32, i64, f32 ,f64
 
 符号の有無は文脈で解釈される
 
-## ベクトル型 VectorType
+## ベクトル型 Vector Type
 
 128Vector
 
-## 参照型 ReferenceType
+## 参照型 Reference Type
 
 funcref, externref
 
@@ -20,15 +20,15 @@ funcref: 関数全てへの参照
 
 externref: 外部から渡される参照
 
-## 値型 ValueType
+## 値型 Value Type
 
 数値型, ベクトル型, 参照型
 
-## 結果型 ResultType
+## 結果型 Result Type
 
 関数や命令の実行結果 数値型のコレクション
 
-## 関数型 FunctionType
+## 関数型 Function Type
 
 関数のシグネチャ 結果型→結果型
 
@@ -40,20 +40,20 @@ externref: 外部から渡される参照
 
 min: u32, max?;u32
 
-## メモリ型 MemoryType
+## メモリ型 Memory Type
 
 リミットでサイズ範囲を指定する。単位はページ
 
-## テーブル型 TableType
+## テーブル型 Table Type
 
 リミット 参照型
 
-## グローバル型 GlobalType
+## グローバル型 Global Type
 
 グローバル変数
 
 可変/不変な値型
 
-## 外部型 ExternalType
+## 外部型 External Type
 
 関数型, テーブル型, メモリ型, グローバル型
