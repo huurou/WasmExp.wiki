@@ -1,6 +1,6 @@
 ## バイト Byte
 
-- 値 Value: byte
+0x00-0xFF
 
 ## 整数 Integer
 
