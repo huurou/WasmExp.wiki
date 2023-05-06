@@ -22,7 +22,7 @@ L := lable { // ラベル作成
   arity: m,
   instrs: []
 };
-enter(instr*, L);
+enter(L, instr* end);
 ```
 
 #### Entering instr* with label L ラベルLを伴っての入場
