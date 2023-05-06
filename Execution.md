@@ -12,9 +12,16 @@ f := S.funcs[a]; // 関数インスタンス
 t^k := f.code.locals; // k:ローカル変数の数
 instr* end := f.code.body
 val^n := pop(n);
-F := frame { arity: m, module: f.module, locals: val^n + default(t)^k }; // フレーム作成
+F := frame { // フレーム作成
+  arity: m,
+  module: f.module,
+  locals: val^n + default(t)^k
+};
 push(F);
-L := lable { arity: m, instrs: {} }; // ラベル作成
+L := lable { // ラベル作成
+  arity: m,
+  instrs: {}
+};
 enter(instr*, L);
 ```
 
