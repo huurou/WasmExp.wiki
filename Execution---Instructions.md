@@ -21,7 +21,7 @@ push(c);
 ```
 c2 := pop();
 c1 := pop();
-c := binop(c);
+c := binop(c1,c2);
 push(c);
 ```
 
