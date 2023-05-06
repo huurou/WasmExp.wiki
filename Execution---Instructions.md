@@ -8,11 +8,20 @@
 push(c);
 ```
 
-### t.unop 
+### t.unop 単項演算子
 
 ```
 c1 := pop();
 c := unop(c1);
+push(c);
+```
+
+### t.binop (二項演算子)
+
+```
+c2 := pop();
+c1 := pop();
+c := binop(c);
 push(c);
 ```
 
