@@ -20,7 +20,7 @@ F := frame { // フレーム作成
 push(F);
 L := lable { // ラベル作成
   arity: m,
-  instrs: {}
+  instrs: []
 };
 enter(instr*, L);
 ```
