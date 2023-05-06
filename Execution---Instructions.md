@@ -62,6 +62,21 @@ a := F.module.funcaddrs[x]; // 関数アドレス取得
 invoke(a);
 ````
 
+### call_indirect x y (x:テーブルインデックス y:タイプインデックス)
+
+```
+ta := F.module.tableaddrs[x]; // テーブルアドレス取得
+tab := S.tables[ta]; // テーブルインスタンス取得
+ft_expect := F.module.types[y]; // 想定される関数タイプ取得
+i := pop(); // エレメントインデックス取得(i32)
+r := tab.elem[i]; // 関数参照取得
+ref a := r; // 関数アドレス取得
+f := S.funcs[a]; // 関数インスタンス取得
+ft_actual := f.type; // 実際の関数タイプ取得
+! ft_actual == ft_expect;
+invoke(a);
+```
+
 ## Bolcks ブロック
 
 ### Entering instr* with label L ラベルLを伴っての入場
