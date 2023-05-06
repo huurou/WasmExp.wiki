@@ -1,8 +1,51 @@
 # Instructions 命令
 
+## Numerix Instructions 数値命令
+
+### t.const c (c:定数)
+
+```
+push(c);
+```
+
+### t.unop 
+
+```
+c1 := pop();
+c := unop(c1);
+push(c);
+```
+
+## Variable Instructions 変数命令
+
+### local.get x (x:ローカルインデックス)
+
+```
+F := currentframe;
+val := F.locals[x];
+push(val);
+```
+
+### local.set x (x:ローカルインデックス)
+
+```
+F := currentframe;
+val := pop();
+F.locals[x] <- val;
+```
+
+### local.tee x (x:ローカルインデックス)
+
+```
+val := pop();
+push(val);
+push(val);
+local.set x;
+```
+
 ## Control Instructions 制御命令
 
-### call x 関数インデックスを指定して呼び出し
+### call x (x:関数インデックス)
 
 ````
 F := currentframe
