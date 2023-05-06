@@ -1,1 +1,40 @@
-# Execution
+# Execution 実行
+
+## Instructions 命令
+
+### Function Calls 関数呼び出し
+
+#### Invocation function address a 関数アドレスaの呼び出し
+
+```
+f := S.funcs[a]; // 関数インスタンス
+[t1]^n -> [t2]^m := f.type; // n:引数アリティ n:戻り値アリティ
+t^k := f.code.locals; // k:ローカル変数の数
+instr* end := f.code.body
+val^n := pop(n);
+F := frame { arity: m, module: f.module, locals: val^n + default(t)^k }; // フレーム作成
+push(F);
+L := lable { arity: m, instrs: {} }; // ラベル作成
+enter(instr*, L);
+```
+
+#### Returning from a function 関数からのreturn
+
+```
+F := currentframe;
+n := F.arity; // 戻り値アリティ
+val^n := pop(n);
+pop(); // !スタックトップがFであること
+push(val^n); // 戻り値をスタックに戻す
+// 元の呼び出しの後の命令にジャンプ
+```
+
+
+
+
+
+
+
+
+
+
