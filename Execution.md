@@ -70,8 +70,7 @@ push(val^n); // 戻り値をスタックに戻す
 
 エクスポートされている関数をインスタンスから呼び出す
 
-`invoke(S, funcaddr, val^n);
-引数をval^nに入れて呼び出す`
+#### invoke(S, funcaddr, val^n) 引数をval^nに入れて呼び出す`
 ```
 funcinst := S.funcs[funcaddr]; // 関数インスタンス
 [t1^n] -> [t2^m] := funcinst.type;
