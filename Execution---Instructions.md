@@ -1,0 +1,65 @@
+# Instructions 命令
+
+## Control Instructions 制御命令
+
+### call x 関数インデックスを指定して呼び出し
+
+````
+F := currentframe
+a := F.module.funcaddrs[x]; // 関数アドレス取得
+invoke(a);
+````
+
+## Bolcks ブロック
+
+### Entering instr* with label L ラベルLを伴っての入場
+
+```
+push(L);
+// 命令シーケンスinstr*の最初にジャンプ
+```
+
+### Exiting instr* with label L ラベルLを伴っての退場
+
+```
+val^* := popvalues(); // 値以外が出るまで全部ポップ
+pop(); // !スタックトップがLであること
+push(val^*); // val^*をスタックに戻す
+// Lに関連付けられた構造制御命令のendの後ろまでジャンプ？？？
+```
+
+## Function Calls 関数呼び出し
+
+### invoke(a) 関数アドレスaの呼び出し
+
+```
+f := S.funcs[a]; // 関数インスタンス
+[t1]^n -> [t2]^m := f.type; // n:引数アリティ n:戻り値アリティ
+t^k := f.code.locals; // k:ローカル変数の数
+instr* end := f.code.body
+val^n := pop(n);
+F := frame { // フレーム作成
+  arity: m,
+  module: f.module,
+  locals: val^n + default(t)^k
+};
+push(F);
+L := lable { // ラベル作成
+  arity: m,
+  instrs: []
+};
+enter(L, instr* end);
+```
+
+### Returning from a function 関数からのreturn
+
+returnやtrapによる中止を行わずに関数の末尾に到達した場合
+
+```
+F := currentframe;
+n := F.arity; // 戻り値アリティ
+val^n := pop(n);
+pop(); // !スタックトップがFであること
+push(val^n); // 戻り値をスタックに戻す
+// 元の呼び出しの後ろの命令にジャンプ
+```
