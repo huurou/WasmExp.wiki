@@ -24,6 +24,14 @@ L := lable { // ラベル作成
 };
 enter(instr*, L);
 ```
+#### Entering instr* with label L ラベルLを伴っての入場
+
+```
+val^* := popvalues(); // 値以外が出るまで全部ポップ
+pop(); // !スタックトップがLであること
+push(val^*); // val^*をスタックに戻す
+// Lに関連付けられた構造制御命令のendの後ろまでジャンプ？？？
+```
 
 #### Returning from a function 関数からのreturn
 
@@ -33,7 +41,7 @@ n := F.arity; // 戻り値アリティ
 val^n := pop(n);
 pop(); // !スタックトップがFであること
 push(val^n); // 戻り値をスタックに戻す
-// 元の呼び出しの後の命令にジャンプ
+// 元の呼び出しの後ろの命令にジャンプ
 ```
 
 
