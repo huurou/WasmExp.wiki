@@ -24,7 +24,15 @@ L := lable { // ラベル作成
 };
 enter(instr*, L);
 ```
+
 #### Entering instr* with label L ラベルLを伴っての入場
+
+```
+push(L);
+// 命令シーケンスinstr*の最初にジャンプ
+```
+
+#### Exiting instr* with label L ラベルLを伴っての退場
 
 ```
 val^* := popvalues(); // 値以外が出るまで全部ポップ
