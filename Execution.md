@@ -2,6 +2,34 @@
 
 ## Instructions 命令
 
+### Control Instructions 制御命令
+
+#### call x (x:funcidx)
+
+````
+F := currentframe
+a := F.module.funcaddrs[x]; // 関数アドレス取得
+invoke(a);
+````
+
+### Bolcks ブロック
+
+#### Entering instr* with label L ラベルLを伴っての入場
+
+```
+push(L);
+// 命令シーケンスinstr*の最初にジャンプ
+```
+
+#### Exiting instr* with label L ラベルLを伴っての退場
+
+```
+val^* := popvalues(); // 値以外が出るまで全部ポップ
+pop(); // !スタックトップがLであること
+push(val^*); // val^*をスタックに戻す
+// Lに関連付けられた構造制御命令のendの後ろまでジャンプ？？？
+```
+
 ### Function Calls 関数呼び出し
 
 #### Invocation function address a 関数アドレスaの呼び出し
@@ -23,22 +51,6 @@ L := lable { // ラベル作成
   instrs: []
 };
 enter(L, instr* end);
-```
-
-#### Entering instr* with label L ラベルLを伴っての入場
-
-```
-push(L);
-// 命令シーケンスinstr*の最初にジャンプ
-```
-
-#### Exiting instr* with label L ラベルLを伴っての退場
-
-```
-val^* := popvalues(); // 値以外が出るまで全部ポップ
-pop(); // !スタックトップがLであること
-push(val^*); // val^*をスタックに戻す
-// Lに関連付けられた構造制御命令のendの後ろまでジャンプ？？？
 ```
 
 #### Returning from a function 関数からのreturn
